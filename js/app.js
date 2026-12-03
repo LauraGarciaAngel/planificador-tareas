@@ -31,6 +31,7 @@ function hideMessages() {
   newTaskNameInput.classList.remove("input-error");
   newTaskDescriptionInput.classList.remove("input-error");
   newTaskDateInput.classList.remove("input-error");
+  newTaskAssigneeInput.classList.remove("input-error");
 }
 
 // 6. Deja el formulario vacío y con el botón en "Guardar"
@@ -54,19 +55,21 @@ newTaskForm.addEventListener("submit", function (event) {
   var taskDate = newTaskDateInput.value;
   var taskAssignee = newTaskAssigneeInput.value.trim();
 
-  // Validamos campo por campo
-  if (taskName === "") {
-    newTaskNameInput.classList.add("input-error");
-    showError("El nombre de la tarea es obligatorio.");
-  } else if (taskName.length < 3) {
-    newTaskNameInput.classList.add("input-error");
-    showError("El nombre debe tener al menos 3 caracteres.");
-  } else if (taskDescription === "") {
-    newTaskDescriptionInput.classList.add("input-error");
-    showError("La descripción es obligatoria.");
-  } else if (taskDate === "") {
-    newTaskDateInput.classList.add("input-error");
-    showError("Debes elegir una fecha límite.");
+  // Le pedimos al manager que valide todo (devuelve null si está bien)
+  var validationError = taskManager.validateTask(taskName, taskDescription, taskDate, taskAssignee, editingTaskId);
+
+  if (validationError !== null) {
+    // Marcamos en rojo el campo que falló y mostramos el mensaje
+    if (validationError.field === "name") {
+      newTaskNameInput.classList.add("input-error");
+    } else if (validationError.field === "description") {
+      newTaskDescriptionInput.classList.add("input-error");
+    } else if (validationError.field === "date") {
+      newTaskDateInput.classList.add("input-error");
+    } else if (validationError.field === "assignee") {
+      newTaskAssigneeInput.classList.add("input-error");
+    }
+    showError(validationError.message);
   } else if (editingTaskId === null) {
     // Todo está correcto y NO estamos editando: agregamos una tarea nueva
     var newTask = taskManager.addTask(taskName, taskDescription, taskDate, taskAssignee);

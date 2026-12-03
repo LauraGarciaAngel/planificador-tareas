@@ -15,8 +15,14 @@ HTML5, CSS3, Bootstrap 5 (CDN) y JavaScript Vanilla.
 planificador-tareas/
 ├── css/
 │   └── styles.css
+├── img/
+│   └── favicon.svg
+├── js/
+│   ├── app.js
+│   ├── taskManager.js
+│   └── ui.js
 ├── index.html
-├── app.js
+├── tests.html
 └── README.md
 ```
 

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Fondo: Void Black con borde Electric Violet -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0B0A12" stroke="#8B5CF6" stroke-width="3"/>
+  <!-- Símbolo ❖ de Lazu: cuatro rombos en Mint Green -->
+  <g fill="#67E8B4">
+    <path d="M32 10 L39 19 L32 28 L25 19 Z"/>
+    <path d="M54 32 L45 39 L36 32 L45 25 Z"/>
+    <path d="M32 54 L25 45 L32 36 L39 45 Z"/>
+    <path d="M10 32 L19 25 L28 32 L19 39 Z"/>
+  </g>
+</svg>

@@ -11,6 +11,12 @@ function getBadgeClass(status) {
   return "lazu-badge-pending";
 }
 
+// Convierte "2026-12-10" (formato guardado) a "10/12/2026" (formato Colombia)
+function formatDate(dateText) {
+  var parts = dateText.split("-"); // [año, mes, día]
+  return parts[2] + "/" + parts[1] + "/" + parts[0];
+}
+
 // Crea (sin mostrar todavía) la tarjeta HTML de una tarea
 function createTaskCard(task) {
   var column = document.createElement("div");
@@ -40,7 +46,7 @@ function createTaskCard(task) {
 function fillTaskCard(column, task) {
   column.querySelector(".lazu-task-title").textContent = task.name;
   column.querySelector(".lazu-task-description").textContent = task.description;
-  column.querySelector(".task-date").textContent = task.dueDate;
+  column.querySelector(".task-date").textContent = formatDate(task.dueDate);
 
   var badge = column.querySelector(".lazu-badge");
   badge.textContent = task.status;
