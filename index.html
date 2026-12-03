@@ -53,13 +53,18 @@
                   placeholder="Describe brevemente la tarea"></textarea>
               </div>
 
+              <div class="mb-3">
+                <label for="newTaskAssigneeInput" class="form-label lazu-label">Asignada a (opcional)</label>
+                <input type="text" id="newTaskAssigneeInput" class="form-control lazu-input" placeholder="Ej: Laura">
+              </div>
+
               <div class="mb-4">
                 <label for="newTaskDateInput" class="form-label lazu-label">Fecha límite</label>
                 <input type="date" id="newTaskDateInput" class="form-control lazu-input lazu-input-date">
               </div>
 
               <div class="d-grid d-sm-flex">
-                <button type="submit" class="btn lazu-btn-mint">Agregar tarea</button>
+                <button type="submit" class="btn lazu-btn-mint" id="submitButton">Guardar</button>
               </div>
             </form>
 
@@ -70,49 +75,7 @@
 
     <section class="mb-5">
       <h2 class="h5 mb-3">Mis tareas</h2>
-      <div class="row g-3">
-
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="lazu-glass-card">
-            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-              <h3 class="lazu-task-title">Estudiar HTML</h3>
-              <span class="lazu-badge lazu-badge-pending">Pendiente</span>
-            </div>
-            <p class="lazu-task-description">Repasar etiquetas semánticas y formularios.</p>
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <span class="lazu-chip lazu-chip-learning">Aprendizaje</span>
-              <span class="lazu-task-meta">2026-11-10</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="lazu-glass-card">
-            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-              <h3 class="lazu-task-title">Practicar Bootstrap</h3>
-              <span class="lazu-badge lazu-badge-progress">En progreso</span>
-            </div>
-            <p class="lazu-task-description">Crear una página con tarjetas y alertas.</p>
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <span class="lazu-chip lazu-chip-learning">Aprendizaje</span>
-              <span class="lazu-task-meta">2026-11-12</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="lazu-glass-card">
-            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-              <h3 class="lazu-task-title">Subir proyecto a GitHub</h3>
-              <span class="lazu-badge lazu-badge-done">Completada</span>
-            </div>
-            <p class="lazu-task-description">Publicar el repositorio y activar GitHub Pages.</p>
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <span class="lazu-chip lazu-chip-work">Trabajo</span>
-              <span class="lazu-task-meta">2026-11-05</span>
-            </div>
-          </div>
-        </div>
+      <div id="taskList" class="row g-3">
 
       </div>
     </section>
@@ -126,6 +89,8 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="taskManager.js"></script>
+  <script src="ui.js"></script>
   <script src="app.js"></script>
 </body>
 
