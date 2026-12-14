@@ -2,13 +2,18 @@
 
 // Devuelve la clase CSS del badge según el estado de la tarea
 function getBadgeClass(status) {
-  if (status === "Completada") {
+  if (status === "DONE") {
     return "lazu-badge-done";
   }
-  if (status === "En progreso") {
-    return "lazu-badge-progress";
-  }
   return "lazu-badge-pending";
+}
+
+// Texto que ve el usuario según el estado guardado (TODO / DONE)
+function getStatusText(status) {
+  if (status === "DONE") {
+    return "Completada";
+  }
+  return "Pendiente";
 }
 
 // Convierte "2026-12-10" (formato guardado) a "10/12/2026" (formato Colombia)
@@ -34,7 +39,8 @@ function createTaskCard(task) {
     '  <div class="d-flex flex-wrap align-items-center gap-2">' +
     '    <span class="lazu-task-meta task-date"></span>' +
     '    <span class="lazu-chip lazu-chip-work task-assignee"></span>' +
-    '    <button type="button" class="btn btn-sm btn-outline-danger ms-auto delete-button">Eliminar</button>' +
+    '    <button type="button" class="btn btn-sm lazu-btn-mint ms-auto done-button">Completar</button>' +
+    '    <button type="button" class="btn btn-sm btn-outline-danger delete-button">Eliminar</button>' +
     '  </div>' +
     '</div>';
 
@@ -49,8 +55,16 @@ function fillTaskCard(column, task) {
   column.querySelector(".task-date").textContent = formatDate(task.dueDate);
 
   var badge = column.querySelector(".lazu-badge");
-  badge.textContent = task.status;
+  badge.textContent = getStatusText(task.status);
   badge.className = "lazu-badge " + getBadgeClass(task.status);
+
+  // Si la tarea ya está terminada, ocultamos el botón "Completar"
+  var doneButton = column.querySelector(".done-button");
+  if (task.status === "DONE") {
+    doneButton.classList.add("d-none");
+  } else {
+    doneButton.classList.remove("d-none");
+  }
 
   // Si no hay persona asignada, ocultamos la etiqueta
   var assignee = column.querySelector(".task-assignee");

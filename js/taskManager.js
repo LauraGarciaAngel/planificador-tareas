@@ -1,36 +1,41 @@
 // Clase que guarda y maneja la lista de tareas (no toca el HTML)
 class TaskManager {
-  constructor(storageKey) {
-    // Nombre con el que se guarda la lista en localStorage
-    this.storageKey = storageKey || "lazuTasks";
+  constructor() {
     this.tasks = [];
-    this.loadFromStorage(); // al crear el manager, leemos lo que ya estaba guardado
+    this.currentId = 1; // el id que tendrá la próxima tarea que se cree
   }
 
-  // Guarda la lista actual en localStorage (convertida a texto con JSON)
-  saveToStorage() {
-    localStorage.setItem(this.storageKey, JSON.stringify(this.tasks));
+  // Guarda las tareas y el contador de ids en localStorage
+  save() {
+    // localStorage solo guarda texto, por eso convertimos el arreglo a JSON
+    var tasksJson = JSON.stringify(this.tasks);
+    localStorage.setItem('tasks', tasksJson);
+
+    // El id también se guarda como texto
+    var currentId = String(this.currentId);
+    localStorage.setItem('currentId', currentId);
   }
 
-  // Lee la lista guardada; si no hay nada, empieza con una lista vacía
-  loadFromStorage() {
-    var savedTasks = localStorage.getItem(this.storageKey);
-    if (savedTasks) {
-      this.tasks = JSON.parse(savedTasks);
-    } else {
-      this.tasks = [];
+  // Lee de localStorage lo que se guardó antes (si existe)
+  load() {
+    // Si hay tareas guardadas, las volvemos a convertir de texto a arreglo
+    if (localStorage.getItem('tasks')) {
+      var tasksJson = localStorage.getItem('tasks');
+      this.tasks = JSON.parse(tasksJson);
+    }
+
+    // Si hay un id guardado, lo volvemos a convertir de texto a número
+    if (localStorage.getItem('currentId')) {
+      var currentId = localStorage.getItem('currentId');
+      this.currentId = Number(currentId);
     }
   }
 
-  // Crea un id nuevo: el id más grande que existe + 1
-  createId() {
-    var biggestId = 0;
-    for (var i = 0; i < this.tasks.length; i++) {
-      if (this.tasks[i].id > biggestId) {
-        biggestId = this.tasks[i].id;
-      }
-    }
-    return biggestId + 1;
+  // Dibuja las tareas en la pantalla (usa las funciones de ui.js)
+  render(container) {
+    // Si no nos pasan un contenedor, usamos la lista de tareas de la página
+    var taskListContainer = container || document.querySelector("#taskList");
+    renderTaskList(taskListContainer, this.tasks);
   }
 
   // Busca una tarea por su id (devuelve undefined si no existe)
@@ -128,34 +133,43 @@ class TaskManager {
     return null; // todo correcto
   }
 
-  // Agrega una tarea nueva y la guarda
+  // Agrega una tarea nueva (después hay que llamar a save())
   addTask(name, description, dueDate, assignedTo) {
     var newTask = {
-      id: this.createId(),
+      id: this.currentId,
       name: name,
       description: description,
       dueDate: dueDate,
-      status: "Pendiente",
+      status: "TODO", // TODO = por hacer, DONE = terminada
       assignedTo: assignedTo || ""
     };
+    this.currentId++; // el siguiente id será uno más
     this.tasks.push(newTask);
-    this.saveToStorage();
     return newTask;
   }
 
-  // Elimina una tarea por id y guarda. Devuelve true si la encontró
+  // Cambia el estado de una tarea a DONE
+  markAsDone(id) {
+    var task = this.getTaskById(id);
+    if (task === undefined) {
+      return undefined;
+    }
+    task.status = "DONE";
+    return task;
+  }
+
+  // Elimina una tarea por id. Devuelve true si la encontró
   deleteTask(id) {
     for (var i = 0; i < this.tasks.length; i++) {
       if (this.tasks[i].id === id) {
         this.tasks.splice(i, 1); // quita 1 elemento en la posición i
-        this.saveToStorage();
         return true;
       }
     }
     return false;
   }
 
-  // Actualiza nombre, descripción y fecha de una tarea y guarda
+  // Actualiza nombre, descripción y fecha de una tarea
   updateTask(id, name, description, dueDate, assignedTo) {
     var task = this.getTaskById(id);
     if (task === undefined) {
@@ -165,18 +179,16 @@ class TaskManager {
     task.description = description;
     task.dueDate = dueDate;
     task.assignedTo = assignedTo || "";
-    this.saveToStorage();
     return task;
   }
 
-  // Asigna la tarea a una persona y guarda
+  // Asigna la tarea a una persona
   assignTo(id, personName) {
     var task = this.getTaskById(id);
     if (task === undefined) {
       return undefined;
     }
     task.assignedTo = personName;
-    this.saveToStorage();
     return task;
   }
 }

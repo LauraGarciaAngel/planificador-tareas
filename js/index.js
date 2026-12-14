@@ -9,14 +9,15 @@ var errorAlert = document.querySelector("#errorAlert");
 var successAlert = document.querySelector("#successAlert");
 var taskList = document.querySelector("#taskList");
 
-// 2. Creamos el manager (al crearse, lee las tareas guardadas en localStorage)
+// 2. Creamos el manager y cargamos lo que había guardado en localStorage
 var taskManager = new TaskManager();
+taskManager.load();
 
 // Aquí guardamos el id de la tarea que estamos editando (null = no estamos editando)
 var editingTaskId = null;
 
-// 3. Mostramos en pantalla las tareas que ya estaban guardadas
-renderTaskList(taskList, taskManager.tasks);
+// 3. Mostramos en pantalla las tareas cargadas
+taskManager.render();
 
 // 4. Función para mostrar un mensaje de error
 function showError(message) {
@@ -73,6 +74,7 @@ newTaskForm.addEventListener("submit", function (event) {
   } else if (editingTaskId === null) {
     // Todo está correcto y NO estamos editando: agregamos una tarea nueva
     var newTask = taskManager.addTask(taskName, taskDescription, taskDate, taskAssignee);
+    taskManager.save(); // guardamos en localStorage
     addTaskCard(taskList, newTask);
     successAlert.textContent = "¡Tarea guardada!";
     successAlert.classList.remove("d-none");
@@ -80,6 +82,7 @@ newTaskForm.addEventListener("submit", function (event) {
   } else {
     // Todo está correcto y SÍ estamos editando: actualizamos la tarea
     var updatedTask = taskManager.updateTask(editingTaskId, taskName, taskDescription, taskDate, taskAssignee);
+    taskManager.save(); // guardamos en localStorage
     updateTaskCard(taskList, updatedTask);
     successAlert.textContent = "¡Tarea actualizada!";
     successAlert.classList.remove("d-none");
@@ -95,9 +98,18 @@ taskList.addEventListener("click", function (event) {
   }
   var taskId = Number(column.getAttribute("data-task-id"));
 
+  // Si hizo clic en "Completar": cambiamos el estado a DONE y guardamos
+  if (event.target.classList.contains("done-button")) {
+    var doneTask = taskManager.markAsDone(taskId);
+    taskManager.save(); // guardamos en localStorage
+    updateTaskCard(taskList, doneTask);
+    return;
+  }
+
   // Si hizo clic en "Eliminar": borramos del manager y de la pantalla
   if (event.target.classList.contains("delete-button")) {
     taskManager.deleteTask(taskId);
+    taskManager.save(); // guardamos en localStorage
     removeTaskCard(taskList, taskId);
     if (editingTaskId === taskId) {
       resetForm(); // si estaba editando esa tarea, limpiamos el formulario

@@ -18,11 +18,10 @@ planificador-tareas/
 ├── img/
 │   └── favicon.svg
 ├── js/
-│   ├── app.js
+│   ├── index.js
 │   ├── taskManager.js
 │   └── ui.js
 ├── index.html
-├── tests.html
 └── README.md
 ```
 
